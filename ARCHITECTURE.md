@@ -1,7 +1,25 @@
-# Current architecture
+# Current architecture (MarketTrace 2.0)
 
-A deterministic fixture feeds the C++20 replay engine and the independent Python implementation of the specified book rules. The C++ CLI can export decisions and checkpoint metrics. Local SQLite ingests delivery and decision evidence, checks their association, stores checkpoints, and calculates midpoint, spread, and 11-sample rolling volatility. A typed DepGraph models event and time-window dependencies. The dashboard shows branch records, local results, and a clean/damaged/repaired comparison.
+```mermaid
+flowchart LR
+  F[Synthetic JSON fixtures] --> C[C++20 baseline]
+  F --> R[Rust replay / CLI]
+  F --> P[Python independent oracle]
+  T[Local gRPC client] -->|Protobuf stream / JSON envelope| S[Tokio + Tonic service]
+  S --> R
+  C --> V[Canonical fixture verification]
+  R --> V
+  P --> V
+  V --> W[Local SQLite historical analytics]
+  V --> D[Typed DepGraph lineage]
+  W --> U[Dashboard / HTTP API]
+  D --> U
+```
 
-There is no live Snowflake path in the runner. `warehouse/*.sql` are design drafts, not a validated cloud pipeline. A live exchange adapter is also absent. The dashboard uses Python fixture records unless it finds a matching C++ export in `runs/`; it checks that export against the fixture reference before showing it as C++ source.
+The Rust engine uses typed Serde events, ordered BTreeMaps and deterministic arrival-order replay. It returns a decision and checkpoint for each event; control-flow errors are explicit and malformed JSON is rejected. Both engines are compared against the Python oracle on the same event IDs, timestamps, codes, quality states and metrics. Diagnostic reason wording may differ. No market connection is made. The local gRPC service owns one isolated book per stream and applies bounded queue backpressure; the protobuf start/event/result transport retains canonical JSON payloads to preserve integer precision. No TLS/authentication or production deployment is claimed.
 
-Sequence gaps and malformed prices/sizes make the current book incomplete until a full reset and valid bid/ask snapshot. A snapshot affects current state; historical windows use their own sampled evidence. The graph's recomputation plan is read-only, while separate branch replay computes the comparison values. Durable revisions, exact minimal recomputation execution, cross-branch persisted lineage, and provider-specific snapshot protocol remain open engineering work.
+Local SQLite ingests delivery and decision evidence, checks their association, stores checkpoints, and calculates midpoint, spread and 11-sample rolling volatility. The typed DepGraph models event and time-window dependencies. Both the legacy dashboard and a real React/Vite interface expose branch records, local results and a clean/damaged/repaired comparison with source labels.
+
+Sequence gaps and malformed prices/sizes make the current book incomplete until a reset and valid bid/ask snapshot under the synthetic scenario contract. A fresh snapshot restores current state; historical windows require their own evidence. Separate controlled branch replay computes comparison values. The DepGraph recomputation plan is not an execution engine; durable revisions, minimal recomputation, cross-branch persisted lineage and provider-specific snapshot protocol remain open.
+
+Snowflake: a live, isolated December 25 Rust demo loaded 104 raw events and 104 replay records; the 98-window CSV export matched the independent Python oracle (59 valid, 39 incomplete). The dashboard uses SQLite locally, not a live Snowflake connection. Automated cloud loading and live exchange adapters are absent.

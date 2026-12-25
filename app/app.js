@@ -226,8 +226,11 @@ async function loadRecoveryComparison() {
   try {
     const res = await fetch("/api/recovery-comparison");
     const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Comparison unavailable");
     const tbody = document.getElementById("comparison-tbody");
     tbody.innerHTML = "";
+    document.getElementById("comparison-sources").textContent =
+      Object.entries(data.record_sources || {}).map(([branch, source]) => branch + ": " + source).join(" | ");
 
     data.comparison.forEach(row => {
       const tr = document.createElement("tr");

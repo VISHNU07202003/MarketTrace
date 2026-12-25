@@ -1,5 +1,14 @@
 # Changelog
 
+## MarketTrace 2.0 Rust migration — 2026-12-25
+
+- Retained C++20 as a reference implementation and ported deterministic replay to Rust.
+- Added typed JSON validation, widened integer arithmetic, adversarial tests, and CLI export.
+- Added bounded asynchronous local Tokio/Tonic gRPC and real transport tests.
+- Integrated validated Rust exports with the existing SQLite warehouse and source-aware dashboard; added independent React/Vite interface while preserving the original HTML/JS view.
+- Added reproducible Criterion and paired end-to-end release benchmarks; kept actual Snowflake verification an explicit external gate.
+- Recreated the live Snowflake demo with Rust replay records; 98/98 volatility windows matched the oracle. Preserved the actual CSV and safe manual SQL workflow; suspended the warehouse.
+
 ## Phase 9 independent review — 2026-11-06
 
 - Added a retained-event synthetic incident and clean/damaged/repaired fixture branches.

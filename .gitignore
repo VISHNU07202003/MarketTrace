@@ -55,3 +55,11 @@ dist/
 *~
 .DS_Store
 Thumbs.db
+
+# Rust and local dependency/build artifacts
+**/target/
+build-release/
+*.egg-info/
+# Rust executable source is not a build artifact.
+!rust-service/src/bin/
+!rust-service/src/bin/*.rs

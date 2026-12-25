@@ -1,0 +1,13 @@
+-- MarketTrace synthetic demo, intended for an isolated account/schema.
+-- Run setup statements first. This creates objects and may consume credits.
+-- Confirm privileges, account, object names and available credits before use.
+CREATE WAREHOUSE IF NOT EXISTS MT_DEMO_WH
+  WAREHOUSE_SIZE = 'XSMALL'
+  AUTO_SUSPEND = 60
+  AUTO_RESUME = TRUE
+  INITIALLY_SUSPENDED = TRUE
+  STATEMENT_TIMEOUT_IN_SECONDS = 120;
+CREATE DATABASE IF NOT EXISTS MT_DEMO_DB;
+CREATE STAGE IF NOT EXISTS MT_DEMO_DB.PUBLIC.MT_STAGE;
+CREATE TABLE IF NOT EXISTS MT_DEMO_DB.PUBLIC.RAW_EVENTS (PAYLOAD VARIANT);
+CREATE TABLE IF NOT EXISTS MT_DEMO_DB.PUBLIC.ENGINE_RECORDS (PAYLOAD VARIANT);

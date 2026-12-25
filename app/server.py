@@ -16,6 +16,24 @@ class MarketTraceHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/react":
+            self.send_response(308)
+            self.send_header("Location", "/react/")
+            self.end_headers()
+            return
+        if parsed.path.startswith("/react/"):
+            dist = ROOT / "app-react" / "dist"
+            if not (dist / "index.html").is_file():
+                self.send_error(404, "React build not found; run npm ci && npm run build in app-react")
+                return
+            # Route only the generated React assets; retain the original dashboard at /.
+            original_path, original_directory = self.path, self.directory
+            try:
+                self.directory = str(dist)
+                self.path = parsed.path.removeprefix("/react")
+                return super().do_GET()
+            finally:
+                self.path, self.directory = original_path, original_directory
         if not parsed.path.startswith("/api/"):
             return super().do_GET()
         params = urllib.parse.parse_qs(parsed.query)
@@ -36,7 +54,7 @@ class MarketTraceHandler(http.server.SimpleHTTPRequestHandler):
         if path == "/api/status":
             return {"system": "MarketTrace", "version": "v0.2.0",
                     "mode": "OFFLINE SYNTHETIC", "data_mode": "SYNTHETIC",
-                    "cloud_status": "SNOWFLAKE NOT VERIFIED"}
+                    "cloud_status": "SNOWFLAKE DEMO VERIFIED · OFFLINE UI"}
         if path == "/api/recovery-comparison":
             return recovery_comparison()
         events, records, source = load_branch(branch)
@@ -137,6 +155,7 @@ def recovery_comparison():
                      "explanation": "Recomputed in controlled fixture replay" if affected else "Unaffected; same result",
                      "revision": None})
     return {"comparison": rows, "metric": "ROLLING_VOLATILITY",
+            "record_sources": {name: branch[2] for name, branch in branches.items()},
             "revision_note": "Branch comparison only; versioned result revisions are not implemented."}
 
 

@@ -1,4 +1,10 @@
-# MarketTrace handover — after Codex Phase 9 review
+# MarketTrace handover — v2 Rust migration (2026-12-25)
+
+The v2 candidate starts from the public MarketTrace repository commit `ca7d9f2` and carries forward the December 10 local full-Snowflake-parity patch. The original C++ implementation and existing working directory are preserved. See [v2 checklist](docs/markettrace-v2-checklist.md) for task gates and [README](README.md) for exact commands.
+
+Verified locally on Linux: 40 Python tests; 2 C++ Debug suites; 7 Rust integration tests with 774 records across all seven golden fixture pairs; 3 real-TCP gRPC tests and actual server/client parity across 104 incident deliveries. The benchmark suite completed four 10k/100k synthetic workloads, 176 CLI executions with canonical parity, 24 standalone Linux peak-RSS checks and 400 Criterion samples; raw reports and limitations are in benchmarks/results. The actual React/Vite production build and real Chromium smoke (Rust-backed API, damaged incident, clean branch, recovery comparison, exact nanosecond timestamp, mobile layout) passed. The C++ and Rust SQLite paths each load 104 raw/decision/checkpoint rows and produce 306 analytical rows, including 98 volatility windows (59 VALID, 39 INCOMPLETE). The live Snowflake demo was recreated using the actual Rust output: 104 raw and 104 replay records loaded; all four gap/recovery book states and all 98 volatility windows passed the independent CSV verification. Dedicated X-Small warehouse suspended. See docs/snowflake-evidence for the genuine export.
+
+## Historical phase 9 review (preserved below)
 
 The reviewed candidate and the original Antigravity handoff are distinct states. The supplied ZIP contained 72 files and **no `.git` directory**. Its handoff narrative mentions original commit `533f79269cb6e5e8ea5ce0340be70b79331006fc`, while its own `HANDOVER.md` mentioned another commit. Neither identity can be verified from the ZIP. Codex imported its contents into an isolated local `codex-review` branch with baseline commit `0132ca5`; that is not a continuation of the original Git history. No MarketTrace GitHub remote is configured, and the original DepGraph repository was not changed.
 

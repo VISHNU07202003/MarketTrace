@@ -1,0 +1,16 @@
+[package]
+name = "markettrace-service"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+markettrace-engine = { package = "markettrace_engine", path = "../rust-engine" }
+prost = "0.13"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "sync", "signal"] }
+tokio-stream = { version = "0.1", features = ["net"] }
+tonic = { version = "0.12", features = ["transport"] }
+
+[build-dependencies]
+tonic-build = "0.12"
+protoc-bin-vendored = "3"

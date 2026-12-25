@@ -2,43 +2,65 @@ name: Offline CI & Verification
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, markettrace-rust-v2 ]
   pull_request:
     branches: [ main ]
 
 jobs:
   offline-verify:
     runs-on: ubuntu-latest
-
     steps:
-    - name: Check out repository
-      uses: actions/checkout@v4
-
-    - name: Set up Python
-      uses: actions/setup-python@v5
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
       with:
         python-version: "3.12"
-
     - name: Install Python dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -e .
-
+      run: python -m pip install -e .
     - name: Run Python test suites
+      run: python -m pytest -q
+    - name: Build and test C++ baseline (assertions enabled)
       run: |
-        python -m pytest
-
-    - name: Build C++ Replay Engine
-      run: |
-        cmake -B build
+        cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
         cmake --build build
-
-    - name: Run C++ Engine Tests
-      run: |
         ctest --test-dir build --output-on-failure
-
-    - name: Run CLI Replay Demonstration
+    - name: Verify Rust core and streaming transport
       run: |
-        ./build/markettrace_cli fixtures/incident_damaged.json --output runs/incident_damaged_engine.json
-        python -m warehouse.snowflake_runner
+        rustup toolchain install stable --profile minimal
+        cargo +stable test --locked --manifest-path rust-engine/Cargo.toml
+        cargo +stable test --locked --manifest-path rust-service/Cargo.toml
+        cargo +stable build --release --locked --manifest-path rust-engine/Cargo.toml
+    - name: Test benchmark tooling and compile Criterion
+      run: |
+        (cd benchmarks && python -m unittest -v test_benchmarks)
+        gcc -O2 -Wall -Wextra -Werror benchmarks/peak_rss.c -o /tmp/markettrace_peak_rss
+        /tmp/markettrace_peak_rss build/markettrace_cli fixtures/incident_damaged.json --output /tmp/peak-rss-smoke.json
+        cargo +stable bench --locked --manifest-path benchmarks/Cargo.toml --bench replay --no-run
+    - name: Generate both engine exports and exercise SQLite/API
+      run: |
+        python scripts/verify_engines.py --cpp build/markettrace_cli
+        python scripts/replay_all.py --engine cpp --binary build/markettrace_cli
+        python scripts/replay_all.py --engine rust
+        python -m warehouse.snowflake_runner --engine cpp
+        python -m warehouse.snowflake_runner --engine rust
+        MARKETTRACE_ENGINE=rust python -m pytest -q
         node --check app/app.js
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+        cache: npm
+        cache-dependency-path: app-react/package-lock.json
+    - name: Build React interface
+      run: |
+        npm --prefix app-react ci
+        npm --prefix app-react run build
+    - name: Browser smoke test against Rust-backed dashboard
+      run: |
+        (cd app-react && npx playwright install --with-deps chromium)
+        MARKETTRACE_ENGINE=rust python -m app.server > /tmp/markettrace-server.log 2>&1 &
+        server_pid=$!
+        trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+        for i in {1..20}; do
+          curl -fsS http://127.0.0.1:8080/api/status && break
+          sleep 1
+        done
+        MARKETTRACE_REACT_URL=http://127.0.0.1:8080/react/ npm --prefix app-react run test:browser

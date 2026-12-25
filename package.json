@@ -1,11 +1,14 @@
 {
   "name": "markettrace-dashboard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MarketTrace Investigation and Recovery Dashboard",
   "private": true,
   "scripts": {
-    "start": "node app/server.js",
-    "test": "node --test"
+    "start": "python -m app.server",
+    "test": "python -m pytest -q",
+    "ui:install": "npm --prefix app-react ci",
+    "ui:dev": "npm --prefix app-react run dev",
+    "ui:build": "npm --prefix app-react run build"
   },
   "keywords": [
     "market-data",

@@ -1,0 +1,31 @@
+syntax = "proto3";
+package markettrace.v1;
+
+service ReplayService {
+  // First request must be Start; remaining requests are Events, in delivery order.
+  rpc Replay(stream ReplayRequest) returns (stream ReplayResponse);
+}
+
+message Start {
+  string run_id = 1;
+  string instrument = 2;
+}
+
+message Event {
+  // UTF-8 JSON of the engine's canonical EventEnvelope.
+  bytes envelope_json = 1;
+}
+
+message ReplayRequest {
+  oneof frame {
+    Start start = 1;
+    Event event = 2;
+  }
+}
+
+message ReplayResponse {
+  // One-based delivery ordinal, not provider sequence.
+  uint64 ordinal = 1;
+  // UTF-8 JSON of the engine's canonical ReplayRecord.
+  bytes record_json = 2;
+}
