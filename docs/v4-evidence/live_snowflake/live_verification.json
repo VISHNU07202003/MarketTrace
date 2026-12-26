@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-26",
+  "scope": "live Snowflake SQL/staged synthetic data only; no production feed or real streaming SDK",
+  "database": "MT4_DEMO_DB",
+  "schema": "PORTFOLIO",
+  "warehouse": "MT4_DEMO_WH",
+  "warehouse_state_after_test": "SUSPENDED (observed SHOW WAREHOUSES)",
+  "task": "created suspended, never resumed",
+  "metrics": {
+    "RUNS": 2,
+    "REJECTS": 0,
+    "CONFLICTS": 0,
+    "ALL_VALIDATION_FLAGS": 2,
+    "STREAM_ROWS": 211,
+    "VERIFIED_STREAMS": 2,
+    "RECONCILED_DELIVERIES": 209,
+    "RECONCILIATION_MISMATCHES": 0,
+    "CHANGED_WINDOWS": 29,
+    "RECOVERED_WINDOWS": 19,
+    "NEW_WINDOWS": 1,
+    "INCIDENT_AFFECTED": 29
+  },
+  "duplicate_stage_load": "forced repeat COPY + consume; 197 unique windows remained and matched local reference",
+  "parity": {
+    "windows_matched": 197,
+    "mismatches": 0,
+    "max_numeric_relative_error": 2.338795234035422e-10,
+    "status_counts": {
+      "run_incident_damaged_s303:INCOMPLETE": 39,
+      "run_incident_damaged_s303:VALID": 59,
+      "run_incident_repaired_s303:INCOMPLETE": 20,
+      "run_incident_repaired_s303:VALID": 79
+    }
+  },
+  "not_run": [
+    "live Snowpipe Streaming SDK",
+    "native Streamlit deployment",
+    "Cortex inference",
+    "scheduled task execution",
+    "cloud incremental performance and credit measurement"
+  ],
+  "files": {
+    "window_replay.csv": "47758c86abd046a8f3bf3f82d6e3a41cff31f36407c4f1890de9f376ca0893b4",
+    "executed_validation.sql": "bf9fc433b4533cfe2c4d2d6302058becf836195aea974add2ccc47a6bab07046",
+    "executed_replay.sql": "3fc9c7d2294b7f38e27a4bc872c79f981462ca5b7622693457a1e290df8688bb",
+    "validation_metrics.csv": "9f70365f916eda86cd61451b1b8592a2e9378fd7123867658b4d905d0d74279b",
+    "executed_deployment.sql": "ac37ef500caeaa0d703509404a433385714198f23cb081406f2bf99fb5ab490a"
+  }
+}

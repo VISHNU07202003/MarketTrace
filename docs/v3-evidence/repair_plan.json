@@ -1,0 +1,1316 @@
+[
+  {
+    "window_id": "inc_0060",
+    "action": "NEW_WINDOW",
+    "before": null,
+    "after": {
+      "window_id": "inc_0060",
+      "end_ns": 1700100060000000000,
+      "start_ns": 1700100050000000000,
+      "delivery_ids": [
+        "inc_0050",
+        "inc_0051",
+        "inc_0052",
+        "inc_0053",
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0060"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.102392126387461e-14
+    }
+  },
+  {
+    "window_id": "inc_0061",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0061",
+      "end_ns": 1700100061000000000,
+      "start_ns": 1700100050000000000,
+      "delivery_ids": [
+        "inc_0050",
+        "inc_0051",
+        "inc_0052",
+        "inc_0053",
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0061"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0061",
+      "end_ns": 1700100061000000000,
+      "start_ns": 1700100051000000000,
+      "delivery_ids": [
+        "inc_0051",
+        "inc_0052",
+        "inc_0053",
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0060",
+        "inc_0061"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.10443009755668e-14
+    }
+  },
+  {
+    "window_id": "inc_0062",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0062",
+      "end_ns": 1700100062000000000,
+      "start_ns": 1700100051000000000,
+      "delivery_ids": [
+        "inc_0051",
+        "inc_0052",
+        "inc_0053",
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0061",
+        "inc_0062"
+      ],
+      "valid_returns": 8,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0062",
+      "end_ns": 1700100062000000000,
+      "start_ns": 1700100052000000000,
+      "delivery_ids": [
+        "inc_0052",
+        "inc_0053",
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0060",
+        "inc_0061",
+        "inc_0062"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1040226613394503e-14
+    }
+  },
+  {
+    "window_id": "inc_0063",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0063",
+      "end_ns": 1700100063000000000,
+      "start_ns": 1700100052000000000,
+      "delivery_ids": [
+        "inc_0052",
+        "inc_0053",
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063"
+      ],
+      "valid_returns": 7,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0063",
+      "end_ns": 1700100063000000000,
+      "start_ns": 1700100053000000000,
+      "delivery_ids": [
+        "inc_0053",
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0060",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.101168394906046e-14
+    }
+  },
+  {
+    "window_id": "inc_0064",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0064",
+      "end_ns": 1700100064000000000,
+      "start_ns": 1700100053000000000,
+      "delivery_ids": [
+        "inc_0053",
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064"
+      ],
+      "valid_returns": 6,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0064",
+      "end_ns": 1700100064000000000,
+      "start_ns": 1700100054000000000,
+      "delivery_ids": [
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0060",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1003547860518367e-14
+    }
+  },
+  {
+    "window_id": "inc_0065",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0065",
+      "end_ns": 1700100065000000000,
+      "start_ns": 1700100054000000000,
+      "delivery_ids": [
+        "inc_0054",
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065"
+      ],
+      "valid_returns": 5,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0065",
+      "end_ns": 1700100065000000000,
+      "start_ns": 1700100055000000000,
+      "delivery_ids": [
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0060",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1015789914363692e-14
+    }
+  },
+  {
+    "window_id": "inc_0066",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0066",
+      "end_ns": 1700100066000000000,
+      "start_ns": 1700100055000000000,
+      "delivery_ids": [
+        "inc_0055",
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066"
+      ],
+      "valid_returns": 4,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0066",
+      "end_ns": 1700100066000000000,
+      "start_ns": 1700100056000000000,
+      "delivery_ids": [
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0060",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1003547861250594e-14
+    }
+  },
+  {
+    "window_id": "inc_0067",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0067",
+      "end_ns": 1700100067000000000,
+      "start_ns": 1700100056000000000,
+      "delivery_ids": [
+        "inc_0056",
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067"
+      ],
+      "valid_returns": 3,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0067",
+      "end_ns": 1700100067000000000,
+      "start_ns": 1700100057000000000,
+      "delivery_ids": [
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0060",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.101168395052124e-14
+    }
+  },
+  {
+    "window_id": "inc_0068",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0068",
+      "end_ns": 1700100068000000000,
+      "start_ns": 1700100057000000000,
+      "delivery_ids": [
+        "inc_0057",
+        "inc_0058",
+        "inc_0059",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068"
+      ],
+      "valid_returns": 2,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0068",
+      "end_ns": 1700100068000000000,
+      "start_ns": 1700100058000000000,
+      "delivery_ids": [
+        "inc_0058",
+        "inc_0059",
+        "inc_0060",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1040226615576495e-14
+    }
+  },
+  {
+    "window_id": "inc_0069",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0069",
+      "end_ns": 1700100069000000000,
+      "start_ns": 1700100058000000000,
+      "delivery_ids": [
+        "inc_0058",
+        "inc_0059",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069"
+      ],
+      "valid_returns": 1,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0069",
+      "end_ns": 1700100069000000000,
+      "start_ns": 1700100059000000000,
+      "delivery_ids": [
+        "inc_0059",
+        "inc_0060",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1044300978477628e-14
+    }
+  },
+  {
+    "window_id": "inc_0070",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0070",
+      "end_ns": 1700100070000000000,
+      "start_ns": 1700100059000000000,
+      "delivery_ids": [
+        "inc_0059",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0070",
+      "end_ns": 1700100070000000000,
+      "start_ns": 1700100060000000000,
+      "delivery_ids": [
+        "inc_0060",
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1023921267027437e-14
+    }
+  },
+  {
+    "window_id": "inc_0071",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0071",
+      "end_ns": 1700100071000000000,
+      "start_ns": 1700100061000000000,
+      "delivery_ids": [
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0071",
+      "end_ns": 1700100071000000000,
+      "start_ns": 1700100061000000000,
+      "delivery_ids": [
+        "inc_0061",
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.102392126557372e-14
+    }
+  },
+  {
+    "window_id": "inc_0072",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0072",
+      "end_ns": 1700100072000000000,
+      "start_ns": 1700100062000000000,
+      "delivery_ids": [
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0072",
+      "end_ns": 1700100072000000000,
+      "start_ns": 1700100062000000000,
+      "delivery_ids": [
+        "inc_0062",
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.104430097677861e-14
+    }
+  },
+  {
+    "window_id": "inc_0073",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0073",
+      "end_ns": 1700100073000000000,
+      "start_ns": 1700100063000000000,
+      "delivery_ids": [
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0073",
+      "end_ns": 1700100073000000000,
+      "start_ns": 1700100063000000000,
+      "delivery_ids": [
+        "inc_0063",
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1040226614120798e-14
+    }
+  },
+  {
+    "window_id": "inc_0074",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0074",
+      "end_ns": 1700100074000000000,
+      "start_ns": 1700100064000000000,
+      "delivery_ids": [
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0074",
+      "end_ns": 1700100074000000000,
+      "start_ns": 1700100064000000000,
+      "delivery_ids": [
+        "inc_0064",
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1011683949301333e-14
+    }
+  },
+  {
+    "window_id": "inc_0075",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0075",
+      "end_ns": 1700100075000000000,
+      "start_ns": 1700100065000000000,
+      "delivery_ids": [
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0075",
+      "end_ns": 1700100075000000000,
+      "start_ns": 1700100065000000000,
+      "delivery_ids": [
+        "inc_0065",
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.100354786027429e-14
+    }
+  },
+  {
+    "window_id": "inc_0076",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0076",
+      "end_ns": 1700100076000000000,
+      "start_ns": 1700100066000000000,
+      "delivery_ids": [
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0076",
+      "end_ns": 1700100076000000000,
+      "start_ns": 1700100066000000000,
+      "delivery_ids": [
+        "inc_0066",
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1015789913633444e-14
+    }
+  },
+  {
+    "window_id": "inc_0077",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0077",
+      "end_ns": 1700100077000000000,
+      "start_ns": 1700100067000000000,
+      "delivery_ids": [
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0077",
+      "end_ns": 1700100077000000000,
+      "start_ns": 1700100067000000000,
+      "delivery_ids": [
+        "inc_0067",
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1003547860033325e-14
+    }
+  },
+  {
+    "window_id": "inc_0078",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0078",
+      "end_ns": 1700100078000000000,
+      "start_ns": 1700100068000000000,
+      "delivery_ids": [
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0078",
+      "end_ns": 1700100078000000000,
+      "start_ns": 1700100068000000000,
+      "delivery_ids": [
+        "inc_0068",
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.1011683948819588e-14
+    }
+  },
+  {
+    "window_id": "inc_0079",
+    "action": "RECOVERED",
+    "before": {
+      "window_id": "inc_0079",
+      "end_ns": 1700100079000000000,
+      "start_ns": 1700100069000000000,
+      "delivery_ids": [
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0079",
+      "end_ns": 1700100079000000000,
+      "start_ns": 1700100069000000000,
+      "delivery_ids": [
+        "inc_0069",
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079"
+      ],
+      "valid_returns": 10,
+      "status": "VALID",
+      "value": 2.100354786100341e-14
+    }
+  },
+  {
+    "window_id": "inc_0081",
+    "action": "EVIDENCE_CHANGED",
+    "before": {
+      "window_id": "inc_0081",
+      "end_ns": 1700100081000000000,
+      "start_ns": 1700100070000000000,
+      "delivery_ids": [
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081"
+      ],
+      "valid_returns": 0,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0081",
+      "end_ns": 1700100081000000000,
+      "start_ns": 1700100070000000000,
+      "delivery_ids": [
+        "inc_0070",
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    }
+  },
+  {
+    "window_id": "inc_0082",
+    "action": "EVIDENCE_CHANGED",
+    "before": {
+      "window_id": "inc_0082",
+      "end_ns": 1700100082000000000,
+      "start_ns": 1700100071000000000,
+      "delivery_ids": [
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082"
+      ],
+      "valid_returns": 1,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0082",
+      "end_ns": 1700100082000000000,
+      "start_ns": 1700100071000000000,
+      "delivery_ids": [
+        "inc_0071",
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    }
+  },
+  {
+    "window_id": "inc_0083",
+    "action": "EVIDENCE_CHANGED",
+    "before": {
+      "window_id": "inc_0083",
+      "end_ns": 1700100083000000000,
+      "start_ns": 1700100072000000000,
+      "delivery_ids": [
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083"
+      ],
+      "valid_returns": 2,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0083",
+      "end_ns": 1700100083000000000,
+      "start_ns": 1700100072000000000,
+      "delivery_ids": [
+        "inc_0072",
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    }
+  },
+  {
+    "window_id": "inc_0084",
+    "action": "EVIDENCE_CHANGED",
+    "before": {
+      "window_id": "inc_0084",
+      "end_ns": 1700100084000000000,
+      "start_ns": 1700100073000000000,
+      "delivery_ids": [
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084"
+      ],
+      "valid_returns": 3,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0084",
+      "end_ns": 1700100084000000000,
+      "start_ns": 1700100073000000000,
+      "delivery_ids": [
+        "inc_0073",
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    }
+  },
+  {
+    "window_id": "inc_0085",
+    "action": "EVIDENCE_CHANGED",
+    "before": {
+      "window_id": "inc_0085",
+      "end_ns": 1700100085000000000,
+      "start_ns": 1700100074000000000,
+      "delivery_ids": [
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085"
+      ],
+      "valid_returns": 4,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0085",
+      "end_ns": 1700100085000000000,
+      "start_ns": 1700100074000000000,
+      "delivery_ids": [
+        "inc_0074",
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    }
+  },
+  {
+    "window_id": "inc_0086",
+    "action": "EVIDENCE_CHANGED",
+    "before": {
+      "window_id": "inc_0086",
+      "end_ns": 1700100086000000000,
+      "start_ns": 1700100075000000000,
+      "delivery_ids": [
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085",
+        "inc_0086"
+      ],
+      "valid_returns": 5,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0086",
+      "end_ns": 1700100086000000000,
+      "start_ns": 1700100075000000000,
+      "delivery_ids": [
+        "inc_0075",
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085",
+        "inc_0086"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    }
+  },
+  {
+    "window_id": "inc_0087",
+    "action": "EVIDENCE_CHANGED",
+    "before": {
+      "window_id": "inc_0087",
+      "end_ns": 1700100087000000000,
+      "start_ns": 1700100076000000000,
+      "delivery_ids": [
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085",
+        "inc_0086",
+        "inc_0087"
+      ],
+      "valid_returns": 6,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0087",
+      "end_ns": 1700100087000000000,
+      "start_ns": 1700100076000000000,
+      "delivery_ids": [
+        "inc_0076",
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085",
+        "inc_0086",
+        "inc_0087"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    }
+  },
+  {
+    "window_id": "inc_0088",
+    "action": "EVIDENCE_CHANGED",
+    "before": {
+      "window_id": "inc_0088",
+      "end_ns": 1700100088000000000,
+      "start_ns": 1700100077000000000,
+      "delivery_ids": [
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085",
+        "inc_0086",
+        "inc_0087",
+        "inc_0088"
+      ],
+      "valid_returns": 7,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0088",
+      "end_ns": 1700100088000000000,
+      "start_ns": 1700100077000000000,
+      "delivery_ids": [
+        "inc_0077",
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085",
+        "inc_0086",
+        "inc_0087",
+        "inc_0088"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    }
+  },
+  {
+    "window_id": "inc_0089",
+    "action": "EVIDENCE_CHANGED",
+    "before": {
+      "window_id": "inc_0089",
+      "end_ns": 1700100089000000000,
+      "start_ns": 1700100078000000000,
+      "delivery_ids": [
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085",
+        "inc_0086",
+        "inc_0087",
+        "inc_0088",
+        "inc_0089"
+      ],
+      "valid_returns": 8,
+      "status": "INCOMPLETE",
+      "value": null
+    },
+    "after": {
+      "window_id": "inc_0089",
+      "end_ns": 1700100089000000000,
+      "start_ns": 1700100078000000000,
+      "delivery_ids": [
+        "inc_0078",
+        "inc_0079",
+        "inc_0081",
+        "inc_0082",
+        "inc_0083",
+        "inc_0084",
+        "inc_0085",
+        "inc_0086",
+        "inc_0087",
+        "inc_0088",
+        "inc_0089"
+      ],
+      "valid_returns": 9,
+      "status": "INCOMPLETE",
+      "value": null
+    }
+  }
+]

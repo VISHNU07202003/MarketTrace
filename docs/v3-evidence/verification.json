@@ -1,0 +1,41 @@
+{
+  "scope": "local synthetic fixture validation; no cloud activity",
+  "tests": "5 passing unittest cases",
+  "fresh_python_oracle": {
+    "damaged": 104,
+    "repaired": 105
+  },
+  "v2_saved_csv": "98/98 rolling windows matched local oracle",
+  "runs": [
+    {
+      "run_id": "run_incident_damaged_s303",
+      "revision": 1,
+      "digest": "cfb72c5665dd8430b98b59a5253d0ddcb0237f740c28f0daa19e5d14f9edd1ed",
+      "evidence_count": 104,
+      "window_count": 98,
+      "statuses": {
+        "INCOMPLETE": 39,
+        "VALID": 59
+      },
+      "incident_links": 29
+    },
+    {
+      "run_id": "run_incident_repaired_s303",
+      "revision": 2,
+      "digest": "3816841b0a9cde59142de096ba2793b65811184efdd2065ecfc186a64a72da9d",
+      "evidence_count": 105,
+      "window_count": 99,
+      "statuses": {
+        "INCOMPLETE": 20,
+        "VALID": 79
+      },
+      "incident_links": 0
+    }
+  ],
+  "repair_actions": {
+    "NEW_WINDOW": 1,
+    "RECOVERED": 19,
+    "EVIDENCE_CHANGED": 9
+  },
+  "second_cli_run": "both runs already loaded; no new rows"
+}

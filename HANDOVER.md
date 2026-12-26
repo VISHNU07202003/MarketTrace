@@ -13,3 +13,6 @@ Current verified offline state: `python3 -m pytest -q` → **26 passed**; CMake 
 For a clean checkout, use the README commands. Run the C++ CLI with `--output runs/incident_damaged_engine.json` before the warehouse runner to exercise the C++ to SQLite path. The dashboard can run without this output but labels its records as Python reference. `runs/` and `build/` are ignored generated directories.
 
 Next gates: implement and verify a genuine bounded Snowflake loader and corrected SQL on a real account; persist revisioned recomputation with evidence lineage; add distinct holdout fault schedules; validate provider-specific live feed semantics; collect large-sample performance measurements. Publication requires the intended new repository URL and write access, plus an attribution/license decision. Never merge this imported review branch into an unknown original history without comparing the actual upstream checkout.
+
+### v3 independent local upgrade
+Five new unittest cases passed (integrity, deterministic window counts, exact selective plan, idempotence/parent and conflict handling). CLI ran twice, second run already loaded both immutable revisions; output counts documented in warehouse/v3/README.md. Snowflake SQL is unexecuted. No existing v2 source, fixtures or parity evidence were replaced; README/HANDOVER additions only.
