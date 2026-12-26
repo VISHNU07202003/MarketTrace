@@ -19,3 +19,9 @@
 - Rewrote public status and evaluation docs to mark cloud, live feed, performance, and durable recomputation pending.
 
 The original Antigravity handoff ZIP did not contain `.git`. See `CODEX_PHASE9_AUDIT.md` for provenance limits and exact verification.
+
+## v4 — 2026-12-26
+
+- Immutable revision ledger, resumable mock streaming adapter, SDK integration source, evidence-grounded incident lookup and incremental repair.
+- Live Snowflake staged proof: 209 reconciled deliveries, 197 matching windows after duplicate ingestion.
+- Native dashboard and cost query source included; no claim of live SDK, Cortex or deployed Streamlit.

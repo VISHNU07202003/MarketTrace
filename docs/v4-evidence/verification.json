@@ -1,0 +1,113 @@
+{
+  "scope": "synthetic local mock, no live Snowflake",
+  "tests": {
+    "v3": 5,
+    "v4": 5,
+    "passed": 10
+  },
+  "mock_cli": {
+    "damaged": {
+      "offset": 105,
+      "rows": 105,
+      "reconciled": true
+    },
+    "damaged_retry": {
+      "appended": 0,
+      "reconciled": true
+    },
+    "repaired": {
+      "offset": 106,
+      "rows": 106,
+      "reconciled": true
+    }
+  },
+  "incremental": {
+    "windows": 99,
+    "reused": 69,
+    "recalculated": 30,
+    "withdrawn": 0,
+    "exact_full_parity": true
+  },
+  "investigation": {
+    "status": "EVIDENCE_ONLY",
+    "run_id": "run_incident_damaged_s303",
+    "incident_id": "inc_0061",
+    "fault_code": "REJECTED_OUT_OF_SEQUENCE",
+    "start_ns": 1700100061000000000,
+    "recovery_delivery": "inc_resync_ask",
+    "recovery_ns": 1700100079999999999,
+    "affected_window_count": 29,
+    "affected_window_ids": [
+      "inc_0061",
+      "inc_0062",
+      "inc_0063",
+      "inc_0064",
+      "inc_0065",
+      "inc_0066",
+      "inc_0067",
+      "inc_0068",
+      "inc_0069",
+      "inc_0070",
+      "inc_0071",
+      "inc_0072",
+      "inc_0073",
+      "inc_0074",
+      "inc_0075",
+      "inc_0076",
+      "inc_0077",
+      "inc_0078",
+      "inc_0079",
+      "inc_0081",
+      "inc_0082",
+      "inc_0083",
+      "inc_0084",
+      "inc_0085",
+      "inc_0086",
+      "inc_0087",
+      "inc_0088",
+      "inc_0089",
+      "inc_0090"
+    ],
+    "historical_recovery": "NOT_ESTABLISHED_BY_SNAPSHOT",
+    "source_ids": [
+      "inc_0061",
+      "inc_resync_ask",
+      "inc_0061",
+      "inc_0062",
+      "inc_0063",
+      "inc_0064",
+      "inc_0065",
+      "inc_0066",
+      "inc_0067",
+      "inc_0068",
+      "inc_0069",
+      "inc_0070",
+      "inc_0071",
+      "inc_0072",
+      "inc_0073",
+      "inc_0074",
+      "inc_0075",
+      "inc_0076",
+      "inc_0077",
+      "inc_0078",
+      "inc_0079",
+      "inc_0081",
+      "inc_0082",
+      "inc_0083",
+      "inc_0084",
+      "inc_0085",
+      "inc_0086",
+      "inc_0087",
+      "inc_0088",
+      "inc_0089",
+      "inc_0090"
+    ]
+  },
+  "unknown": {
+    "status": "INSUFFICIENT_EVIDENCE",
+    "run_id": "run_incident_damaged_s303",
+    "reason": "Incident ID absent or ambiguous",
+    "source_ids": []
+  },
+  "cloud": null
+}

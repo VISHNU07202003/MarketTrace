@@ -73,3 +73,15 @@ To regenerate fixtures (this changes the checked-in expected files), run `python
 ## What this demonstrates and what remains
 
 The useful engineering idea is an **explainable fault investigation across event processing, data quality, historical windows, and UI**. This is a credible small portfolio project when presented as an offline prototype. It is not a novel market-data algorithm, a trading engine, an FPGA project, a production low-latency product, or a production-integrated Snowflake service. Automated Snowflake ingestion, a real feed adapter, independent scenario-family holdouts, durable revisioned recomputation, and a production-scale or live-feed performance study remain future work. No hiring outcome or superiority over Snowflake's native tooling is implied.
+
+## v3 upgrade: immutable warehouse repair ledger
+
+The offline-first [v3 warehouse upgrade](warehouse/v3/README.md) adds content-addressed staging, versioned run/incident/window evidence and deterministic before/after repair planning while retaining the v2 C++/Rust baseline. Run `python -m unittest warehouse.v3.test_pipeline -v` and `python -m warehouse.v3.pipeline --out outputs/v3-demo`. Snowflake deployment SQL is included and awaits live validation; no v3 cloud execution is claimed.
+
+## v4 candidate: recoverable streaming and incremental investigation
+
+See [v4 verification and release plan](warehouse/v4/version_update.md). Offline-tested named-channel mock, selective window reuse/recalculation and grounded incident queries supplement the v3 evidence ledger. Cloud SDK adapter, SQL, native Streamlit source and cost queries await validation. No streaming performance or cloud cost claims.
+
+### Actual Snowflake staged validation (Dec 26, 2026)
+
+Live isolated warehouse validation reconciled 209 deliveries across two runs, zero reconciliation mismatches, 197/197 windows matching the local reference after forced duplicate re-ingestion. 29 window changes, including 19 existing recovered and one new window. See [actual exported evidence](docs/v4-evidence/live_snowflake/live_verification.json) and [release instructions](version_update.md). The mock offset rows were staged, not sent via the real streaming SDK. Native Streamlit, Cortex, SDK and cloud performance gates remain unrun.
