@@ -1,0 +1,68 @@
+[
+  {
+    "scenario": "burst",
+    "deliveries": 44,
+    "analytics_rows": 123,
+    "rolling_windows": {
+      "INCOMPLETE": 26,
+      "VALID": 9
+    },
+    "decisions": {
+      "ACCEPTED": 38,
+      "REJECTED_OUT_OF_SEQUENCE": 5,
+      "DROPPED_DUPLICATE": 1
+    },
+    "verified": [
+      "Python",
+      "SQLite(Python)",
+      "C++",
+      "SQLite(C++)",
+      "Rust",
+      "SQLite(Rust)"
+    ]
+  },
+  {
+    "scenario": "restart",
+    "deliveries": 27,
+    "analytics_rows": 72,
+    "rolling_windows": {
+      "INCOMPLETE": 13,
+      "VALID": 5
+    },
+    "decisions": {
+      "ACCEPTED": 24,
+      "REJECTED_OUT_OF_SEQUENCE": 2,
+      "DROPPED_DUPLICATE": 1
+    },
+    "verified": [
+      "Python",
+      "SQLite(Python)",
+      "C++",
+      "SQLite(C++)",
+      "Rust",
+      "SQLite(Rust)"
+    ]
+  },
+  {
+    "scenario": "cross",
+    "deliveries": 27,
+    "analytics_rows": 72,
+    "rolling_windows": {
+      "INCOMPLETE": 14,
+      "VALID": 4
+    },
+    "decisions": {
+      "ACCEPTED": 23,
+      "REJECTED_INVALID_PRICE": 2,
+      "REJECTED_OUT_OF_SEQUENCE": 2
+    },
+    "verified": [
+      "Python",
+      "SQLite(Python)",
+      "C++",
+      "SQLite(C++)",
+      "Rust",
+      "SQLite(Rust)"
+    ]
+  }
+]

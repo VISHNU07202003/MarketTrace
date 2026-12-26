@@ -25,3 +25,10 @@ The original Antigravity handoff ZIP did not contain `.git`. See `CODEX_PHASE9_A
 - Immutable revision ledger, resumable mock streaming adapter, SDK integration source, evidence-grounded incident lookup and incremental repair.
 - Live Snowflake staged proof: 209 reconciled deliveries, 197 matching windows after duplicate ingestion.
 - Native dashboard and cost query source included; no claim of live SDK, Cortex or deployed Streamlit.
+
+## v5 — 2026-12-26 (offline release candidate)
+
+- Added three independently hand-specified fault schedules and 98 frozen deliveries. Python, C++ and Rust matched exact expected decisions and quote metrics, with 267 analytical rows per SQLite input engine verified.
+- Added bounded loopback gRPC benchmark, exact ordinal/record parity and per-stream p50/p95/p99. One million measured deliveries across ten independent 100k streams; service caps unchanged.
+- Extended paired CLI measurements through a 1M faulted replay with repeated exact canonical parity and independent process-RSS checks; documented limited tail estimates and host conditions.
+- Added structural and short gRPC gates to CI; retained all v4 staged Snowflake evidence and separated historical experiments from new results. No new cloud spend, deployment or external feed.

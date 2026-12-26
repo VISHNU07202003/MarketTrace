@@ -1,0 +1,139 @@
+{
+  "aggregate_deliveries_per_second": 40729.72606108331,
+  "all_records_exact": true,
+  "fixture": "faulted_100000.json",
+  "input": "synthetic deterministic",
+  "latency_scope": "per delivery, before client JSON serialization/send to complete receipt; includes waiting for previous response checks; closed-loop batch, not scheduled exchange load",
+  "logical_cpus": 9,
+  "measured_events": 1000000,
+  "platform": "linux x86_64",
+  "repetitions": 10,
+  "samples": [
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 47369.7962102813,
+      "events": 100000,
+      "max_client_latency_ns": 163256912,
+      "min_client_latency_ns": 55953,
+      "p50_client_latency_ns": 283310,
+      "p95_client_latency_ns": 1096025,
+      "p99_client_latency_ns": 2835715,
+      "wall_seconds": 2.111049825
+    },
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 61093.164515471566,
+      "events": 100000,
+      "max_client_latency_ns": 11504665,
+      "min_client_latency_ns": 40250,
+      "p50_client_latency_ns": 245094,
+      "p95_client_latency_ns": 1039542,
+      "p99_client_latency_ns": 3074580,
+      "wall_seconds": 1.636844331
+    },
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 46621.10047426513,
+      "events": 100000,
+      "max_client_latency_ns": 83888179,
+      "min_client_latency_ns": 49443,
+      "p50_client_latency_ns": 327216,
+      "p95_client_latency_ns": 1069521,
+      "p99_client_latency_ns": 2474379,
+      "wall_seconds": 2.144951513
+    },
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 42061.62053402316,
+      "events": 100000,
+      "max_client_latency_ns": 129008435,
+      "min_client_latency_ns": 48492,
+      "p50_client_latency_ns": 328848,
+      "p95_client_latency_ns": 1363732,
+      "p99_client_latency_ns": 3922186,
+      "wall_seconds": 2.377464271
+    },
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 41957.98198453485,
+      "events": 100000,
+      "max_client_latency_ns": 79187622,
+      "min_client_latency_ns": 53389,
+      "p50_client_latency_ns": 295628,
+      "p95_client_latency_ns": 1180019,
+      "p99_client_latency_ns": 5419486,
+      "wall_seconds": 2.38333674
+    },
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 47949.98025309528,
+      "events": 100000,
+      "max_client_latency_ns": 44731199,
+      "min_client_latency_ns": 36224,
+      "p50_client_latency_ns": 279374,
+      "p95_client_latency_ns": 1076496,
+      "p99_client_latency_ns": 3308536,
+      "wall_seconds": 2.085506594
+    },
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 31218.15207048985,
+      "events": 100000,
+      "max_client_latency_ns": 58399452,
+      "min_client_latency_ns": 54011,
+      "p50_client_latency_ns": 464769,
+      "p95_client_latency_ns": 2113744,
+      "p99_client_latency_ns": 3989075,
+      "wall_seconds": 3.203264555
+    },
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 29641.527571926177,
+      "events": 100000,
+      "max_client_latency_ns": 163835566,
+      "min_client_latency_ns": 45337,
+      "p50_client_latency_ns": 409949,
+      "p95_client_latency_ns": 2049249,
+      "p99_client_latency_ns": 4926522,
+      "wall_seconds": 3.373645294
+    },
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 38423.07142525264,
+      "events": 100000,
+      "max_client_latency_ns": 85308309,
+      "min_client_latency_ns": 59909,
+      "p50_client_latency_ns": 407955,
+      "p95_client_latency_ns": 1512282,
+      "p99_client_latency_ns": 3243780,
+      "wall_seconds": 2.602602975
+    },
+    {
+      "all_records_exact": true,
+      "deliveries_per_second": 37973.34209033031,
+      "events": 100000,
+      "max_client_latency_ns": 119847435,
+      "min_client_latency_ns": 47560,
+      "p50_client_latency_ns": 375086,
+      "p95_client_latency_ns": 1673096,
+      "p99_client_latency_ns": 3941139,
+      "wall_seconds": 2.633426359
+    }
+  ],
+  "schema": 1,
+  "scope": "real local TCP with TCP_NODELAY enabled at both ends, same process server/client Tokio runtime; fresh independent RPC per sample; elapsed includes Start, serialization, exact parity validation, EOF but not connection, fixture decode, oracle replay, or latency sorting",
+  "warmups": 1,
+  "window": 32,
+  "recorded_at_utc": "2026-12-26T21:52:14.250064+00:00",
+  "binary_sha256": "2a861b77450dddb165f8dba2af085e0fcb0eb6a5169b75fa0f9de6e81a7a1167",
+  "fixture_sha256": "b5f0bc1eb81855a6ded1e9139c2e21a74397dd8d533159b97bc897003a99e3ee",
+  "fixture_bytes": 41843652,
+  "host_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "host_processor": "",
+  "initial_load_average": [
+    2.2626953125,
+    1.7353515625,
+    0.78076171875
+  ],
+  "release_build": "caller supplied executable; verify release flags"
+}

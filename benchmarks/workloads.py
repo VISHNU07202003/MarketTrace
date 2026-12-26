@@ -57,11 +57,13 @@ def generate(count: int, depth: int, faulted: bool, seed: int = 42):
     return rows
 
 
-def write_workloads(output: Path, sizes=(10_000, 100_000), seed=42):
+def write_workloads(output: Path, sizes=(10_000, 100_000), seed=42, workloads=("clean", "faulted")):
     output.mkdir(parents=True, exist_ok=True)
     paths = []
     for count in sizes:
         for name, depth, faulted in (("clean", 16, False), ("faulted", 64, True)):
+            if name not in workloads:
+                continue
             path = output / f"{name}_{count}.json"
             path.write_text(json.dumps(generate(count, depth, faulted, seed),
                                        separators=(",", ":")) + "\n")

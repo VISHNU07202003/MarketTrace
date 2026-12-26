@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-26T21:51:23.423869+00:00",
+  "scope": "Linux wait4 ru_maxrss KiB of engine child after exec from a minimal standalone C parent; includes process parsing/replay/export, not individual allocations",
+  "repetitions": 2,
+  "helper_sha256": "1eed40754fbf9b14340a24a6ecf0819dd836a75bd0f6fe3ba0ecb33c000c447e",
+  "binaries": {
+    "cpp": {
+      "path": "../../../../../tmp/mt-v5-bench-bin/markettrace_cli",
+      "sha256": "ada66067c88bbfa86a6e28da2fec84ea354cd167ca8f99d61526d98b3a20c792"
+    },
+    "rust": {
+      "path": "../../../../../tmp/mt-v5-bench-target/release/markettrace-rs",
+      "sha256": "9e28a46cb2be3984df8643a7ef3e246a8e4aa360988177abdce41c7ba5ac9ac6"
+    }
+  },
+  "workloads": [
+    {
+      "fixture": "clean_100000.json",
+      "input_sha256": "80f62ac05fc05768130bc1814d78b6a0002a7562a4438e6788f4b3a0704fab07",
+      "parity_sha256": "bfa84f9cb98729a76666526d699cdde240a3f47e515a25e3a835991dc403a640",
+      "cpp": {
+        "peak_rss_kib_samples": [
+          335432,
+          335476
+        ],
+        "median_peak_rss_kib": 335454.0
+      },
+      "rust": {
+        "peak_rss_kib_samples": [
+          115272,
+          115236
+        ],
+        "median_peak_rss_kib": 115254.0
+      },
+      "all_runs_canonical_parity": true
+    },
+    {
+      "fixture": "faulted_100000.json",
+      "input_sha256": "b5f0bc1eb81855a6ded1e9139c2e21a74397dd8d533159b97bc897003a99e3ee",
+      "parity_sha256": "52013cfdb6de3d63a997d75a1448bded51c3cc0d1592f68ceda50698570ad1b2",
+      "cpp": {
+        "peak_rss_kib_samples": [
+          335624,
+          335368
+        ],
+        "median_peak_rss_kib": 335496.0
+      },
+      "rust": {
+        "peak_rss_kib_samples": [
+          116936,
+          116892
+        ],
+        "median_peak_rss_kib": 116914.0
+      },
+      "all_runs_canonical_parity": true
+    }
+  ]
+}

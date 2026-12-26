@@ -81,6 +81,8 @@ def summarize(samples, count):
                     for t, r, size in samples],
         "p50_wall_seconds": statistics.median(times),
         "p95_wall_seconds": percentile(times, .95),
+        "p99_wall_seconds": percentile(times, .99),
+        "tail_sample_warning": "Fewer than 100 repetitions: empirical p99 is coarse and may be maximum." if len(times) < 100 else None,
         "median_deliveries_per_second": statistics.median(count / t for t in times),
         "median_peak_rss_kib": statistics.median(rss) if rss else None,
         "max_peak_rss_kib": max(rss) if rss else None,
@@ -97,7 +99,7 @@ def file_hash(path):
 
 def run(args):
     binaries = {"cpp": args.cpp.resolve(strict=True), "rust": args.rust.resolve(strict=True)}
-    paths = write_workloads(args.fixture_dir, args.sizes, args.seed)
+    paths = write_workloads(args.fixture_dir, args.sizes, args.seed, args.workloads)
     report = {
         "schema": 1,
         "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -157,6 +159,8 @@ def main():
     p.add_argument("--fixture-dir", type=Path, default=Path(__file__).parent / "runs/fixtures")
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--sizes", nargs="+", type=int, default=[10_000, 100_000])
+    p.add_argument("--workloads", nargs="+", choices=["clean", "faulted"], default=["clean", "faulted"],
+                   help="Choose one or both benchmark workload families")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--warmups", type=int, default=2)
     p.add_argument("--repetitions", type=int, default=20)

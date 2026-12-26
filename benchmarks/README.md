@@ -90,3 +90,7 @@ These are observed process high-water measurements of the respective implementat
 | Faulted 100k | 32.908–37.272 ms (35.004 ms) | 2,856,800 |
 
 Criterion estimates batch replay time for the in-memory Rust core, not per-delivery tail latency. No C++ in-memory result was collected by this harness, so no cross-language core speedup is claimed.
+
+## v5 bounded scale extension
+
+See [v5 scale and gRPC validation](V5_SCALE_VALIDATION.md) for larger paired workloads, isolated RSS, and measured local transport with exact record checks. Existing v4 evidence is retained separately.
