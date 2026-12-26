@@ -1,6 +1,13 @@
-# MarketTrace 2.0
+# MarketTrace — reproducible data reliability
 
 A reproducible, **synthetic** BTC-USD order-book incident study. It asks a practical question: when a market update disappears, which current quotes and historical calculations can we still trust?
+
+## Verified release status (December 26, 2026)
+
+- **Snowflake v4:** two synthetic replay runs, 209 delivered events reconciled with zero mismatches and all 197 analytical windows matching the local reference after forced duplicate staged ingestion. [Pinned CSV/SQL evidence](docs/v4-evidence/live_snowflake/) remains unchanged.
+- **Structural holdouts:** three new hand-specified fault schedules (98 deliveries), exact deterministic Python/C++/Rust parity, and 267 SQLite analytical rows verified for each engine. [Acceptance gate and results](docs/v5-evidence/structural_holdouts.md).
+- **Scale validation:** 1M faulted CLI fixture, two repetitions per engine with canonical parity; 1M additional gRPC deliveries across ten bounded 100k streams, all transport records matched. [Raw benchmarks and precise measurement scope](benchmarks/V5_SCALE_VALIDATION.md).
+- **Scope:** offline synthetic replay, local loopback gRPC, and verified staged Snowflake ingestion. No live exchange feed, real Snowpipe Streaming SDK execution, deployed native Streamlit, Cortex or production latency/cost claim.
 
 ## Problem and case study
 
@@ -21,13 +28,13 @@ The displayed volatility is the sample standard deviation of **10 log returns fr
 
 ## Components and provenance
 
-- `reference/`: Python oracle and deterministic generators, including the retained event and clean/damaged/repaired incident fixtures. The holdout varies seed and prices, but uses the same fault schedule; it is not a new scenario family.
+- `reference/`: Python oracle and deterministic generators, including the retained event and clean/damaged/repaired incident fixtures. The legacy seed-101 holdout uses the same fault schedule; v5 adds an independently specified three-scenario family under `fixtures/structural_holdout/`.
 - `engine/`: preserved C++20 baseline with sequence checks, book state, snapshots, replay decisions, and JSON output. Rejection of malformed or missing updates blocks incremental updates until a complete snapshot. C++, Rust and Python agree on the checked fixture decisions and metrics; common specification errors remain possible.
 - `rust-engine/`: independent memory-safe Rust engine with typed Serde input, deterministic ordered maps, exact integer metrics (widened midpoint arithmetic), CLI export, and adversarial/fixture tests.
 - `rust-service/`: Tokio + Tonic bidirectional gRPC streaming replay; a protobuf Start/Event/Record envelope carries canonical JSON events/records, with bounded sessions and private book state. Local loopback only, not a production network service.
 - `benchmarks/`: Criterion in-memory Rust benchmarks and paired release C++/Rust CLI performance experiments. See [benchmark methodology](benchmarks/README.md).
-- `warehouse/`: SQLite stores evidence, engine/reference checkpoints, and locally computed midpoint, spread, and rolling volatility. Checkpoints are replay outputs, so comparing SQLite midpoints with those same inputs does **not** independently validate book reconstruction. A separate formula check validates selected volatility windows. The December 25 live Snowsight demo loaded 104 raw events and 104 Rust replay records, then independently verified all 98 Snowflake volatility windows (59 valid, 39 incomplete). See the [actual CSV evidence](docs/snowflake-evidence/README.md) and [manual reproduction workflow](docs/snowflake-parity.md). The dashboard remains local; an automated cloud loader is not implemented.
-- `depgraph/`: typed, temporal dependency graph adapted from the idea of [Vishnu's DepGraph](https://github.com/VISHNU07202003/DepGraph). It explains impact and produces a topological recomputation **plan**. Persisted revision-2 results and a measured minimal-cost recomputation are not implemented.
+- `warehouse/`: SQLite stores evidence, engine/reference checkpoints, and locally computed midpoint, spread, and rolling volatility. Checkpoints are replay outputs, so comparing SQLite midpoints with those same inputs does **not** independently validate book reconstruction. A separate formula check validates selected volatility windows. The December 25 live Snowsight demo loaded 104 raw events and 104 Rust replay records, then independently verified all 98 Snowflake volatility windows (59 valid, 39 incomplete). See the [actual CSV evidence](docs/snowflake-evidence/README.md) and [manual reproduction workflow](docs/snowflake-parity.md). The dashboard remains local; later v4 staged ingestion verification is described above. Real SDK streaming is unverified.
+- `depgraph/`: typed, temporal dependency graph adapted from the idea of [Vishnu's DepGraph](https://github.com/VISHNU07202003/DepGraph). It explains impact and produces a topological recomputation **plan**. The v2 graph itself emits a plan; v3/v4 add a persisted revision ledger and local selective recomputation. Cloud incremental cost reduction has not been measured.
 - `app/`: original lightweight HTML/JavaScript dashboard for run overview, event/decision/lineage inspection, and calculated branch comparison. It labels whether displayed replay records came from Rust, C++ or the Python reference; SQLite calculations are always local.
 - `app-react/`: real React/Vite investigation interface with precise integer handling, event filtering, source labels, lineage and recovery comparisons.
 
@@ -50,6 +57,7 @@ cargo test --locked --manifest-path rust-service/Cargo.toml
 
 # Compare all seven fixture pairs, then generate three dashboard branches.
 python scripts/verify_engines.py --cpp build/markettrace_cli
+python scripts/verify_structural_holdouts.py --cpp build/markettrace_cli --rust rust-engine/target/release/markettrace-rs --require-both
 python scripts/replay_all.py --engine cpp --binary build/markettrace_cli
 python scripts/replay_all.py --engine rust
 python -m warehouse.snowflake_runner --engine rust
@@ -70,9 +78,9 @@ For the real localhost gRPC demo, follow [rust-service/README.md](rust-service/R
 
 To regenerate fixtures (this changes the checked-in expected files), run `python -m reference.generator` and `python -m reference.incident`, then rebuild and rerun the tests. See [CODEX_PHASE9_AUDIT.md](CODEX_PHASE9_AUDIT.md) for this review's exact environment, test commands, findings, and remaining gates.
 
-## What this demonstrates and what remains
+## What this demonstrates and what remains (original v2 context)
 
-The useful engineering idea is an **explainable fault investigation across event processing, data quality, historical windows, and UI**. This is a credible small portfolio project when presented as an offline prototype. It is not a novel market-data algorithm, a trading engine, an FPGA project, a production low-latency product, or a production-integrated Snowflake service. Automated Snowflake ingestion, a real feed adapter, independent scenario-family holdouts, durable revisioned recomputation, and a production-scale or live-feed performance study remain future work. No hiring outcome or superiority over Snowflake's native tooling is implied.
+The original v2 engineering idea is an **explainable fault investigation across event processing, data quality, historical windows, and UI**. Later v4/v5 verification supersedes the earlier pending gates where explicitly stated. This is a credible small portfolio project when presented as an offline prototype. It is not a novel market-data algorithm, a trading engine, an FPGA project, a production low-latency product, or a production-integrated Snowflake service. Automated Snowflake ingestion, a real feed adapter, independent scenario-family holdouts, durable revisioned recomputation, and a production-scale or live-feed performance study remain future work. No hiring outcome or superiority over Snowflake's native tooling is implied.
 
 ## v3 upgrade: immutable warehouse repair ledger
 

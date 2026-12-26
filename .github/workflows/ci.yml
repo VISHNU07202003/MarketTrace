@@ -17,7 +17,9 @@ jobs:
     - name: Install Python dependencies
       run: python -m pip install -e .
     - name: Run Python test suites
-      run: python -m pytest -q
+      run: |
+        python -m pytest -q
+        python -m unittest warehouse.v3.test_pipeline warehouse.v4.test_v4 -v
     - name: Build and test C++ baseline (assertions enabled)
       run: |
         cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
@@ -29,6 +31,8 @@ jobs:
         cargo +stable test --locked --manifest-path rust-engine/Cargo.toml
         cargo +stable test --locked --manifest-path rust-service/Cargo.toml
         cargo +stable build --release --locked --manifest-path rust-engine/Cargo.toml
+        cargo +stable build --release --locked --manifest-path rust-service/Cargo.toml --bin benchmark
+        python benchmarks/grpc.py --binary rust-service/target/release/benchmark --fixture fixtures/incident_damaged.json --repetitions 1 --warmups 0 --window 8 --output /tmp/markettrace-grpc-smoke.json
     - name: Test benchmark tooling and compile Criterion
       run: |
         (cd benchmarks && python -m unittest -v test_benchmarks)
@@ -38,6 +42,7 @@ jobs:
     - name: Generate both engine exports and exercise SQLite/API
       run: |
         python scripts/verify_engines.py --cpp build/markettrace_cli
+        python scripts/verify_structural_holdouts.py --cpp build/markettrace_cli --rust rust-engine/target/release/markettrace-rs --require-both
         python scripts/replay_all.py --engine cpp --binary build/markettrace_cli
         python scripts/replay_all.py --engine rust
         python -m warehouse.snowflake_runner --engine cpp

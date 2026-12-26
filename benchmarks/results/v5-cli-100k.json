@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "recorded_at_utc": "2026-12-26T21:50:27.836247+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "logical_cpu_count": 9,
+  "python": "3.12.16",
+  "processor": "",
+  "rss_caveat": "wait4 child high-water RSS can include inherited pre-exec parent memory; not isolated engine memory (especially when equal across engines). Do not infer memory reduction from this measurement.",
+  "initial_load_average": [
+    4.822265625,
+    1.85009765625,
+    0.72412109375
+  ],
+  "scope": "release CLI wall time: process launch, JSON read and parse, replay, JSON output serialization/write, exit; excludes generation, parity check, output deletion and filesystem fsync",
+  "release_builds": "caller supplied paths; verify release flags separately",
+  "binaries": {
+    "cpp": {
+      "path": "../../../../../tmp/mt-v5-bench-bin/markettrace_cli",
+      "sha256": "ada66067c88bbfa86a6e28da2fec84ea354cd167ca8f99d61526d98b3a20c792"
+    },
+    "rust": {
+      "path": "../../../../../tmp/mt-v5-bench-target/release/markettrace-rs",
+      "sha256": "9e28a46cb2be3984df8643a7ef3e246a8e4aa360988177abdce41c7ba5ac9ac6"
+    }
+  },
+  "input": "deterministic synthetic single-instrument, not live market data",
+  "warmups_per_engine": 1,
+  "repetitions_per_engine": 3,
+  "seed": 42,
+  "workloads": [
+    {
+      "fixture": "clean_100000.json",
+      "delivery_count": 100000,
+      "input_bytes": 41626258,
+      "input_sha256": "80f62ac05fc05768130bc1814d78b6a0002a7562a4438e6788f4b3a0704fab07",
+      "parity_sha256": "bfa84f9cb98729a76666526d699cdde240a3f47e515a25e3a835991dc403a640",
+      "decision_counts": {
+        "ACCEPTED": 100000
+      },
+      "quality_state_counts": {
+        "INCOMPLETE": 2,
+        "VALID": 99998
+      },
+      "all_runs_canonical_parity": true,
+      "paired_run_orders": [
+        {
+          "warmup": true,
+          "engine_order": [
+            "rust",
+            "cpp"
+          ]
+        },
+        {
+          "warmup": false,
+          "engine_order": [
+            "rust",
+            "cpp"
+          ]
+        },
+        {
+          "warmup": false,
+          "engine_order": [
+            "cpp",
+            "rust"
+          ]
+        },
+        {
+          "warmup": false,
+          "engine_order": [
+            "rust",
+            "cpp"
+          ]
+        }
+      ],
+      "cpp": {
+        "samples": [
+          {
+            "wall_seconds": 3.250442787,
+            "peak_rss_kib": 335444,
+            "output_bytes": 50499834
+          },
+          {
+            "wall_seconds": 3.32605717,
+            "peak_rss_kib": 335468,
+            "output_bytes": 50499834
+          },
+          {
+            "wall_seconds": 3.402636788,
+            "peak_rss_kib": 335540,
+            "output_bytes": 50499834
+          }
+        ],
+        "p50_wall_seconds": 3.32605717,
+        "p95_wall_seconds": 3.402636788,
+        "p99_wall_seconds": 3.402636788,
+        "tail_sample_warning": "Fewer than 100 repetitions: empirical p99 is coarse and may be maximum.",
+        "median_deliveries_per_second": 30065.62872760242,
+        "median_peak_rss_kib": 335468,
+        "max_peak_rss_kib": 335540
+      },
+      "rust": {
+        "samples": [
+          {
+            "wall_seconds": 0.727581645,
+            "peak_rss_kib": 290296,
+            "output_bytes": 50499822
+          },
+          {
+            "wall_seconds": 0.373324851,
+            "peak_rss_kib": 290376,
+            "output_bytes": 50499822
+          },
+          {
+            "wall_seconds": 0.331884327,
+            "peak_rss_kib": 290376,
+            "output_bytes": 50499822
+          }
+        ],
+        "p50_wall_seconds": 0.373324851,
+        "p95_wall_seconds": 0.727581645,
+        "p99_wall_seconds": 0.727581645,
+        "tail_sample_warning": "Fewer than 100 repetitions: empirical p99 is coarse and may be maximum.",
+        "median_deliveries_per_second": 267863.22885320056,
+        "median_peak_rss_kib": 290376,
+        "max_peak_rss_kib": 290376
+      }
+    },
+    {
+      "fixture": "faulted_100000.json",
+      "delivery_count": 100000,
+      "input_bytes": 41843652,
+      "input_sha256": "b5f0bc1eb81855a6ded1e9139c2e21a74397dd8d533159b97bc897003a99e3ee",
+      "parity_sha256": "52013cfdb6de3d63a997d75a1448bded51c3cc0d1592f68ceda50698570ad1b2",
+      "decision_counts": {
+        "ACCEPTED": 99405,
+        "DROPPED_DUPLICATE": 419,
+        "REJECTED_OUT_OF_SEQUENCE": 176
+      },
+      "quality_state_counts": {
+        "INCOMPLETE": 354,
+        "VALID": 99001,
+        "STALE": 645
+      },
+      "all_runs_canonical_parity": true,
+      "paired_run_orders": [
+        {
+          "warmup": true,
+          "engine_order": [
+            "rust",
+            "cpp"
+          ]
+        },
+        {
+          "warmup": false,
+          "engine_order": [
+            "rust",
+            "cpp"
+          ]
+        },
+        {
+          "warmup": false,
+          "engine_order": [
+            "rust",
+            "cpp"
+          ]
+        },
+        {
+          "warmup": false,
+          "engine_order": [
+            "rust",
+            "cpp"
+          ]
+        }
+      ],
+      "cpp": {
+        "samples": [
+          {
+            "wall_seconds": 2.4119465,
+            "peak_rss_kib": 335396,
+            "output_bytes": 50480363
+          },
+          {
+            "wall_seconds": 3.019595026,
+            "peak_rss_kib": 335456,
+            "output_bytes": 50480363
+          },
+          {
+            "wall_seconds": 2.502246224,
+            "peak_rss_kib": 335388,
+            "output_bytes": 50480363
+          }
+        ],
+        "p50_wall_seconds": 2.502246224,
+        "p95_wall_seconds": 3.019595026,
+        "p99_wall_seconds": 3.019595026,
+        "tail_sample_warning": "Fewer than 100 repetitions: empirical p99 is coarse and may be maximum.",
+        "median_deliveries_per_second": 39964.09267835507,
+        "median_peak_rss_kib": 335396,
+        "max_peak_rss_kib": 335456
+      },
+      "rust": {
+        "samples": [
+          {
+            "wall_seconds": 0.301344295,
+            "peak_rss_kib": 290376,
+            "output_bytes": 50474732
+          },
+          {
+            "wall_seconds": 0.312585646,
+            "peak_rss_kib": 290376,
+            "output_bytes": 50474732
+          },
+          {
+            "wall_seconds": 0.431189549,
+            "peak_rss_kib": 290376,
+            "output_bytes": 50474732
+          }
+        ],
+        "p50_wall_seconds": 0.312585646,
+        "p95_wall_seconds": 0.431189549,
+        "p99_wall_seconds": 0.431189549,
+        "tail_sample_warning": "Fewer than 100 repetitions: empirical p99 is coarse and may be maximum.",
+        "median_deliveries_per_second": 319912.32252551994,
+        "median_peak_rss_kib": 290376,
+        "max_peak_rss_kib": 290376
+      }
+    }
+  ]
+}

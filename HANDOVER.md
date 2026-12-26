@@ -16,3 +16,7 @@ Next gates: implement and verify a genuine bounded Snowflake loader and correcte
 
 ### v3 independent local upgrade
 Five new unittest cases passed (integrity, deterministic window counts, exact selective plan, idempotence/parent and conflict handling). CLI ran twice, second run already loaded both immutable revisions; output counts documented in warehouse/v3/README.md. Snowflake SQL is unexecuted. No existing v2 source, fixtures or parity evidence were replaced; README/HANDOVER additions only.
+
+## v5 offline release candidate (2026-12-26)
+
+Based on GitHub main `2e92bee25858e8e0c0f3363873535ad7c2c1bf47`. The source archive matched all 161 tracked files before changes. Release validation: 41 Python pytest tests, 10 warehouse v3/v4 unittest tests, 2 C++ Debug suites, 774 legacy fixture records and 98 new holdout records; all 267 warehouse analytical rows per engine matched on the new scenarios. Existing v4 exported Snowflake windows rechecked locally (197/197 matching, no mismatches); no new cloud operation performed. See [structural holdout proof](docs/v5-evidence/structural_holdouts.md) and [scale measurements](benchmarks/V5_SCALE_VALIDATION.md). The 1M gRPC measurement spans 10 separate streams, not a single unbounded stream. Rust core 7/7, service integration 3/3, percentile 1/1, Python benchmark 5/5 (69 unique tests total); Rust-backed pytest repeated 41/41. React Vite build and JavaScript syntax check passed. See [integration validation](docs/v5-evidence/integration_validation.json). Main branch is not modified by this candidate.

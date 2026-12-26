@@ -1,0 +1,838 @@
+[
+  {
+    "delivery_id": "burst_001",
+    "checkpoint": "authoritative reset",
+    "decision": {
+      "delivery_id": "burst_001",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000001000000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": null,
+      "best_ask_ticks": null,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": true
+    }
+  },
+  {
+    "delivery_id": "burst_002",
+    "checkpoint": "snapshot bid only",
+    "decision": {
+      "delivery_id": "burst_002",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000001001000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000000,
+      "best_ask_ticks": null,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": true
+    }
+  },
+  {
+    "delivery_id": "burst_003",
+    "checkpoint": "snapshot ask restores current book",
+    "decision": {
+      "delivery_id": "burst_003",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000001002000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000000,
+      "best_ask_ticks": 6001000,
+      "midpoint_ticks": 6000500,
+      "midpoint_half_ticks": 12001000,
+      "spread_ticks": 1000,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_004",
+    "checkpoint": "contiguous update",
+    "decision": {
+      "delivery_id": "burst_004",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000002002000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000000,
+      "best_ask_ticks": 6001000,
+      "midpoint_ticks": 6000500,
+      "midpoint_half_ticks": 12001000,
+      "spread_ticks": 1000,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_005",
+    "checkpoint": "three missing messages",
+    "decision": {
+      "delivery_id": "burst_005",
+      "code": "REJECTED_OUT_OF_SEQUENCE",
+      "decision_time_ns": 1701000003002000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000000,
+      "best_ask_ticks": 6001000,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_006",
+    "checkpoint": "second gap while incomplete",
+    "decision": {
+      "delivery_id": "burst_006",
+      "code": "REJECTED_OUT_OF_SEQUENCE",
+      "decision_time_ns": 1701000004002000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000000,
+      "best_ask_ticks": 6001000,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_007",
+    "checkpoint": "late missing sequence cannot heal history",
+    "decision": {
+      "delivery_id": "burst_007",
+      "code": "REJECTED_OUT_OF_SEQUENCE",
+      "decision_time_ns": 1701000005002000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000000,
+      "best_ask_ticks": 6001000,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_008",
+    "checkpoint": "late arrival again",
+    "decision": {
+      "delivery_id": "burst_008",
+      "code": "REJECTED_OUT_OF_SEQUENCE",
+      "decision_time_ns": 1701000006002000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000000,
+      "best_ask_ticks": 6001000,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_009",
+    "checkpoint": "authoritative reset",
+    "decision": {
+      "delivery_id": "burst_009",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000007002000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": null,
+      "best_ask_ticks": null,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": true
+    }
+  },
+  {
+    "delivery_id": "burst_010",
+    "checkpoint": "snapshot bid only",
+    "decision": {
+      "delivery_id": "burst_010",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000007003000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000200,
+      "best_ask_ticks": null,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": true
+    }
+  },
+  {
+    "delivery_id": "burst_011",
+    "checkpoint": "snapshot ask restores current book",
+    "decision": {
+      "delivery_id": "burst_011",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000007004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000200,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000750,
+      "midpoint_half_ticks": 12001500,
+      "spread_ticks": 1100,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_012",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_012",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000008004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000201,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000750,
+      "midpoint_half_ticks": 12001501,
+      "spread_ticks": 1099,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_013",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_013",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000009004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000203,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000751,
+      "midpoint_half_ticks": 12001503,
+      "spread_ticks": 1097,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_014",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_014",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000010004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000206,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000753,
+      "midpoint_half_ticks": 12001506,
+      "spread_ticks": 1094,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_015",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_015",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000011004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000207,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000753,
+      "midpoint_half_ticks": 12001507,
+      "spread_ticks": 1093,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_016",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_016",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000012004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000209,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000754,
+      "midpoint_half_ticks": 12001509,
+      "spread_ticks": 1091,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_017",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_017",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000013004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000212,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000756,
+      "midpoint_half_ticks": 12001512,
+      "spread_ticks": 1088,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_018",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_018",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000014004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000213,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000756,
+      "midpoint_half_ticks": 12001513,
+      "spread_ticks": 1087,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_019",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_019",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000015004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000215,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000757,
+      "midpoint_half_ticks": 12001515,
+      "spread_ticks": 1085,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_020",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_020",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000016004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000218,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000759,
+      "midpoint_half_ticks": 12001518,
+      "spread_ticks": 1082,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_021",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_021",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000017004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000219,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000759,
+      "midpoint_half_ticks": 12001519,
+      "spread_ticks": 1081,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_022",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_022",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000018004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000221,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000760,
+      "midpoint_half_ticks": 12001521,
+      "spread_ticks": 1079,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_023",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_023",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000019004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000224,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000762,
+      "midpoint_half_ticks": 12001524,
+      "spread_ticks": 1076,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_024",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_024",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000020004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000225,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000762,
+      "midpoint_half_ticks": 12001525,
+      "spread_ticks": 1075,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_025",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_025",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000021004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000227,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000763,
+      "midpoint_half_ticks": 12001527,
+      "spread_ticks": 1073,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_026",
+    "checkpoint": "duplicate after recovery",
+    "decision": {
+      "delivery_id": "burst_026",
+      "code": "DROPPED_DUPLICATE",
+      "decision_time_ns": 1701000022004000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000227,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": 6000763,
+      "midpoint_half_ticks": 12001527,
+      "spread_ticks": 1073,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_027",
+    "checkpoint": "new independent gap",
+    "decision": {
+      "delivery_id": "burst_027",
+      "code": "REJECTED_OUT_OF_SEQUENCE",
+      "decision_time_ns": 1701000023004000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000227,
+      "best_ask_ticks": 6001300,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_028",
+    "checkpoint": "authoritative reset",
+    "decision": {
+      "delivery_id": "burst_028",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000024004000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": null,
+      "best_ask_ticks": null,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": true
+    }
+  },
+  {
+    "delivery_id": "burst_029",
+    "checkpoint": "snapshot bid only",
+    "decision": {
+      "delivery_id": "burst_029",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000024005000000,
+      "resulting_book_state": "INCOMPLETE"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000300,
+      "best_ask_ticks": null,
+      "midpoint_ticks": null,
+      "midpoint_half_ticks": null,
+      "spread_ticks": null,
+      "is_crossed": false,
+      "is_empty": true
+    }
+  },
+  {
+    "delivery_id": "burst_030",
+    "checkpoint": "snapshot ask restores current book",
+    "decision": {
+      "delivery_id": "burst_030",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000024006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000300,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001050,
+      "midpoint_half_ticks": 12002100,
+      "spread_ticks": 1500,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_031",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_031",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000025006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000301,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001050,
+      "midpoint_half_ticks": 12002101,
+      "spread_ticks": 1499,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_032",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_032",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000026006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000303,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001051,
+      "midpoint_half_ticks": 12002103,
+      "spread_ticks": 1497,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_033",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_033",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000027006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000306,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001053,
+      "midpoint_half_ticks": 12002106,
+      "spread_ticks": 1494,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_034",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_034",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000028006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000307,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001053,
+      "midpoint_half_ticks": 12002107,
+      "spread_ticks": 1493,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_035",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_035",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000029006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000309,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001054,
+      "midpoint_half_ticks": 12002109,
+      "spread_ticks": 1491,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_036",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_036",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000030006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000312,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001056,
+      "midpoint_half_ticks": 12002112,
+      "spread_ticks": 1488,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_037",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_037",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000031006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000313,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001056,
+      "midpoint_half_ticks": 12002113,
+      "spread_ticks": 1487,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_038",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_038",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000032006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000315,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001057,
+      "midpoint_half_ticks": 12002115,
+      "spread_ticks": 1485,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_039",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_039",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000033006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000318,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001059,
+      "midpoint_half_ticks": 12002118,
+      "spread_ticks": 1482,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_040",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_040",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000034006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000319,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001059,
+      "midpoint_half_ticks": 12002119,
+      "spread_ticks": 1481,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_041",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_041",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000035006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000321,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001060,
+      "midpoint_half_ticks": 12002121,
+      "spread_ticks": 1479,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_042",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_042",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000036006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000324,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001062,
+      "midpoint_half_ticks": 12002124,
+      "spread_ticks": 1476,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_043",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_043",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000037006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000325,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001062,
+      "midpoint_half_ticks": 12002125,
+      "spread_ticks": 1475,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  },
+  {
+    "delivery_id": "burst_044",
+    "checkpoint": "valid tail higher bid",
+    "decision": {
+      "delivery_id": "burst_044",
+      "code": "ACCEPTED",
+      "decision_time_ns": 1701000038006000000,
+      "resulting_book_state": "VALID"
+    },
+    "metrics": {
+      "best_bid_ticks": 6000327,
+      "best_ask_ticks": 6001800,
+      "midpoint_ticks": 6001063,
+      "midpoint_half_ticks": 12002127,
+      "spread_ticks": 1473,
+      "is_crossed": false,
+      "is_empty": false
+    }
+  }
+]

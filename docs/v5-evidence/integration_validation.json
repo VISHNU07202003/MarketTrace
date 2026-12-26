@@ -1,0 +1,30 @@
+{
+  "base_commit": "2e92bee25858e8e0c0f3363873535ad7c2c1bf47",
+  "checked_utc": "2026-12-26T21:57:56.560709+00:00",
+  "base_tracked_files_verified": 161,
+  "verification_host": "Linux x86_64; shared virtual host",
+  "unique_tests_passed": {
+    "python_pytest": 41,
+    "warehouse_v3_v4_unittest": 10,
+    "cpp_ctest": 2,
+    "rust_engine": 7,
+    "rust_service_integration": 3,
+    "rust_benchmark_unit": 1,
+    "python_benchmark_unittest": 5
+  },
+  "python_pytest_repeat_rust_backed": 41,
+  "legacy_canonical_fixture_records": 774,
+  "structural_holdout_deliveries": 98,
+  "sqlite_analytical_rows_per_engine": 267,
+  "grpc_smoke_deliveries": 104,
+  "grpc_smoke_exact": true,
+  "react_vite_build": "passed (36 modules)",
+  "legacy_js_syntax": "passed",
+  "exported_v4_snowflake_windows_matched_offline": 197,
+  "export_mismatches": 0,
+  "max_relative_error": 2.338795234035422e-10,
+  "actual_new_snowflake_runs": 0,
+  "github_v5_ci": "not run; local candidate; feature PR required",
+  "windows_laptop": "not tested in this release",
+  "notes": "Full-scale measurements are separate raw JSON reports; no production or pooled tail latency claim. Python pytest plugin deprecated alias warning only."
+}
